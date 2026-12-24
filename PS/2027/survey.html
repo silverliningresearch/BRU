@@ -6,15 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BRU - Passenger Profiler Survey</title>
 	<link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    
-  <link
-      rel="stylesheet"
-      href="https://survalyzereu.blob.core.windows.net/public/assets/font-awesome.css"
-    />
-   
-    <link rel="stylesheet" type="text/css" href="https://files.survalyzer.eu/public/dependency/fontawesome-free/v5/css/all.min.css" />
-    <link rel="stylesheet" type="text/css" href="https://files.survalyzer.eu/public/dependency/devextreme/latest/css/dx.light.css" />
-    <link rel="stylesheet" type="text/css" href="https://files.survalyzer.eu/public/dependency/styleguide/latest/assets/default/rt-theme.min.css" />
 
     <link href="css/postal-code-search-box.css" rel ="stylesheet" type="text/css" />
     <link href="css/map-search-box.css" rel ="stylesheet" type="text/css" />
@@ -29,9 +20,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
-    <script src="https://files.survalyzer.eu/public/dependency/jquery/latest/jquery.min.js"></script>
-    <script src="https://files.survalyzer.eu/public/dependency/bootstrap/v4/js/bootstrap.bundle.min.js"></script>
-    <script src="https://files.survalyzer.eu/public/dependency/embedded/release/survalyzer-survey.js"></script>
+    <script src="https://files.survalyzer.eu/public/dependency/embedded/release/survalyzer-survey-v2.js"></script>
 
     <script src="search_list/postal_code_Belgium.js"></script>
     <script src="search_list/postal_code_France.js"></script>
@@ -126,12 +115,12 @@
       if (requiresToken && userToken) {
         // Primary server with token
         flightListUrl = `${dataSourceBase}/${prj}/BRU_flight_list.js?token=${userToken}`;
-        airportListUrl = `${dataSourceBase}/${prj}/airport_list.js?token=${userToken}`;
+        airportListUrl = `${dataSourceBase}/${prj}/airports_list.js?token=${userToken}`;
         keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         flightListUrl = `${dataSourceBase}/${prj}/BRU_flight_list.js`;
-        airportListUrl = `${dataSourceBase}/${prj}/airport_list.js`;
+        airportListUrl = `${dataSourceBase}/${prj}/airports_list.js`;
         keyUrl = `${dataSourceBase}/${prj}/key.txt`;
       }
 
@@ -230,6 +219,7 @@
       class="controls"
       type="text"
       placeholder="Search Box"
+      style="display:none"
     />
 
     <div id="map">
